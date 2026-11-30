@@ -1,0 +1,56 @@
+from Survivors import Survivor
+from random import randrange
+import json
+import os
+
+DIR = os.path.dirname(__file__)
+
+# Excludes common perks and disabled survivors (due to licencing reason)
+EXCLUDED_SURVIVORS = ["common_perks.json", "laurie_strode.json"]
+
+with open(os.path.join(DIR,'survivor_perks/common_perks.json')) as common_perks_json :
+    common_perks = json.load(common_perks_json)
+
+with open(os.path.join(DIR,'survivor_names.json')) as survivor_names_json :
+    survivor_names = json.load(survivor_names_json)
+
+# Get survivor ids, used for the web app
+def get_survivors():
+    surv_list = os.listdir(os.path.join(DIR, "survivor_perks"))
+    surv_list = [surv for surv in surv_list if surv not in EXCLUDED_SURVIVORS]
+    return sorted(surv[:-5] for surv in surv_list)
+
+# Main function, generates a perk loadout based on enabled survivors (set in survivor_flags)
+def randomize(survivor_flags={}) :
+    # Common perks initialization
+    perks_dict = common_perks.copy()
+    
+    # Unique perks initialization
+    survivors_dict = {}
+    surv_list = os.listdir(os.path.join(DIR,"survivor_perks"))
+    surv_list = [surv for surv in surv_list if surv not in EXCLUDED_SURVIVORS]
+    for surv_path in surv_list :
+        survivors_dict[surv_path[:-5]] = Survivor(os.path.join(DIR,'survivor_perks/'+surv_path))
+
+    # Unique perks choice
+    for surv in survivor_flags.keys():
+        survivors_dict[surv].active = survivor_flags[surv]
+    for survivor in survivors_dict.values():
+        if survivor.active :
+            perks_dict = perks_dict | survivor.perks
+
+
+    print(len(perks_dict))
+    def draw():
+        perks_list = list(perks_dict.keys())
+        loadout = {}
+
+        for i in range(4) :
+            perk_number = randrange(0,len(perks_list))
+            perk = perks_list[perk_number]
+            loadout[perk] = perks_dict[perk]
+            perks_list.pop(perk_number)
+
+        return loadout
+
+    return draw()

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DbD Survivor Roulette</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #141619;
+            color: #f1f3f5;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-image: url("{{ url_for('static', filename='images/background.webp') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        #survivors-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 8px 14px;
+            background: #1e2229;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        #survivors-list label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        #btn-randomize {
+            background-color: #c92a2a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #btn-randomize:hover {
+            background-color: #a61e1e;
+        }
+
+        #resultats {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        #resultats li {
+            background: #252a34;
+            border-left: 4px solid #e03131;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .perk-icon {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>DbD Survivor Roulette</h1>
+
+    <br>
+    <button id="btn-randomize">Randomize</button>
+    <ul id="resultats"></ul>
+
+    <div id="survivors-list">
+        {% for surv in survivors %}
+            <label>
+                <input type="checkbox" class="surv-checkbox" data-surv="{{ surv }}" checked>
+                {{ survivor_names.get(surv, surv) }}
+            </label><br>
+        {% endfor %}
+    </div>
+
+
+
+    <script>
+        const bouton = document.getElementById("btn-randomize");
+        const liste = document.getElementById("resultats");
+
+        bouton.addEventListener("click", async () => {
+            // Checks enabled survivors and send a dict with their state (i.e {"meg_thomas":True,"dwight_fairfield":False,...})
+            const survivorFlags = {};
+            document.querySelectorAll(".surv-checkbox").forEach((cb) => {
+                survivorFlags[cb.dataset.surv] = cb.checked;
+            });
+
+            // Executes the program to randomize with enabled survivors
+            const reponse = await fetch("/api/randomize", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ survivors: survivorFlags })
+            });
+
+        const perks = await reponse.json();
+
+        // Creates a zone to show the perk and its icon
+        liste.innerHTML = "";
+        for (const nomPerk of Object.keys(perks)) {
+            const li = document.createElement("li");
+
+            const titre = document.createElement("span");
+            titre.textContent = nomPerk;
+
+            const img = document.createElement("img");
+            img.src = `/static/images/perks/${encodeURIComponent(nomPerk)}.webp`;
+            img.alt = nomPerk;
+            img.className = "perk-icon";
+            img.onerror = () => {
+                img.style.display = "none";
+            };
+
+            li.appendChild(titre);
+            li.appendChild(img);
+            liste.appendChild(li);
+        };
+    });
+    </script>
+</body>
+</html>
