@@ -132,18 +132,18 @@
             titre.textContent = nomPerk;
 
             const img = document.createElement("img");
-            img.src = `/static/images/perks/${encodeURIComponent(nomPerk)}.webp`;
+            img.src = `/static/images/perks/${encodeURIComponent(nomPerk.replaceAll(":", ""))}.webp`;
             img.alt = nomPerk;
             img.className = "perk-icon";
             img.onerror = () => {
                 img.style.display = "none";
             };
-
             li.appendChild(titre);
             li.appendChild(img);
             liste.appendChild(li);
         };
     });
+
     </script>
 </body>
 </html>

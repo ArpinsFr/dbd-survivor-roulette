@@ -20,6 +20,21 @@ def get_survivors():
     surv_list = [surv for surv in surv_list if surv not in EXCLUDED_SURVIVORS]
     return sorted(surv[:-5] for surv in surv_list)
 
+def get_perks_dict():
+    perks_dict = common_perks.copy()
+    survivors_dict = {}
+
+    surv_list = os.listdir(os.path.join(DIR,"survivor_perks"))
+    surv_list = [surv for surv in surv_list if surv not in EXCLUDED_SURVIVORS]
+
+    for surv_path in surv_list :
+        survivors_dict[surv_path[:-5]] = Survivor(os.path.join(DIR,'survivor_perks/'+surv_path))
+
+    for surv in survivors_dict :
+        perks_dict = perks_dict | surv.perks
+
+    return perks_dict
+
 # Main function, generates a perk loadout based on enabled survivors (set in survivor_flags)
 def randomize(survivor_flags={}) :
     # Common perks initialization
