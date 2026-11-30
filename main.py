@@ -30,7 +30,7 @@ def get_perks_dict():
     for surv_path in surv_list :
         survivors_dict[surv_path[:-5]] = Survivor(os.path.join(DIR,'survivor_perks/'+surv_path))
 
-    for surv in survivors_dict :
+    for surv in survivors_dict.values() :
         perks_dict = perks_dict | surv.perks
 
     return perks_dict
