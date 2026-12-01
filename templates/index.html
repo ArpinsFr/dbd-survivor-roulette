@@ -101,6 +101,18 @@
             width : 64px;
             height : 64px;
         }
+
+        .perk-desc {
+            display : none;
+        }
+
+        #resultats li img:hover + .perk-desc {
+            display : flex;
+        }
+
+        .perk-desc:hover {
+            display : flex;
+        }
     </style>
 
 </head>
@@ -169,7 +181,7 @@
                     img.style.display = "none";
                 };
 
-                const desc = document.createElement("li");
+                const desc = document.createElement("span");
                 desc.textContent = perks[nomPerk];
                 desc.className = "perk-desc";
 
