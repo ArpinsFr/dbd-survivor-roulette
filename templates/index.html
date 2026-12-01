@@ -80,6 +80,17 @@
             height: 72px;
             object-fit: contain;
         }
+
+        #links {
+            display : flex;
+            gap : 12px;
+            align-items: center;
+        }
+
+        #links img {
+            width : 64px;
+            height : 64px;
+        }
     </style>
 
 </head>
@@ -99,6 +110,10 @@
                 {{ survivor_names.get(surv, surv) }}
             </label><br>
         {% endfor %}
+    </div>
+
+    <div id="links">
+        <a href = "https://github.com/ArpinsFr/dbd-survivor-roulette"><img src="/static/images/github-white.webp" alt="Github Repository"></a>
     </div>
 
 
