@@ -168,9 +168,15 @@
                 img.onerror = () => {
                     img.style.display = "none";
                 };
+
+                const desc = document.createElement("li");
+                desc.textContent = perks[nomPerk];
+                desc.className = "perk-desc";
+
                 li.appendChild(titre);
                 li.appendChild(img);
                 liste.appendChild(li);
+                li.appendChild(desc);
             };
         });
 
