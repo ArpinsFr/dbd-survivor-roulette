@@ -53,6 +53,16 @@
             background-color: #a61e1e;
         }
 
+        #btn-enable,#btn-disable {
+            background-color: #451411;
+            color: white;
+            border: none;
+            padding: 12px 60px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
         #resultats {
             list-style: none;
             padding: 0;
@@ -104,6 +114,10 @@
     <ul id="resultats"></ul>
 
     <div id="survivors-list">
+        <button id="btn-enable"><b>Enable All</b></button>
+        <br>
+        <button id="btn-disable"><b>Disable All</b></button>
+        <br>
         {% for surv in survivors %}
             <label>
                 <input type="checkbox" class="surv-checkbox" data-surv="{{ surv }}" checked>
@@ -135,29 +149,48 @@
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ survivors: survivorFlags })
             });
+        
 
-        const perks = await reponse.json();
+            const perks = await reponse.json();
 
-        // Creates a zone to show the perk and its icon
-        liste.innerHTML = "";
-        for (const nomPerk of Object.keys(perks)) {
-            const li = document.createElement("li");
+            // Creates a zone to show the perk and its icon
+            liste.innerHTML = "";
+            for (const nomPerk of Object.keys(perks)) {
+                const li = document.createElement("li");
 
-            const titre = document.createElement("span");
-            titre.textContent = nomPerk;
+                const titre = document.createElement("span");
+                titre.textContent = nomPerk;
 
-            const img = document.createElement("img");
-            img.src = `/static/images/perks/${encodeURIComponent(nomPerk.replaceAll(":", ""))}.webp`;
-            img.alt = nomPerk;
-            img.className = "perk-icon";
-            img.onerror = () => {
-                img.style.display = "none";
+                const img = document.createElement("img");
+                img.src = `/static/images/perks/${encodeURIComponent(nomPerk.replaceAll(":", ""))}.webp`;
+                img.alt = nomPerk;
+                img.className = "perk-icon";
+                img.onerror = () => {
+                    img.style.display = "none";
+                };
+                li.appendChild(titre);
+                li.appendChild(img);
+                liste.appendChild(li);
             };
-            li.appendChild(titre);
-            li.appendChild(img);
-            liste.appendChild(li);
-        };
-    });
+        });
+
+        const disableAllButton = document.getElementById("btn-disable");
+
+        disableAllButton.addEventListener("click", () => {
+            const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
+            checkboxes.forEach((checkbox) => {
+                checkbox.checked = false;
+            })
+        })
+    
+        const enableAllButton = document.getElementById("btn-enable");
+
+        enableAllButton.addEventListener("click", () => {
+            const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
+            checkboxes.forEach((checkbox) => {
+                checkbox.checked = true;
+            })
+        })
 
     </script>
 </body>
