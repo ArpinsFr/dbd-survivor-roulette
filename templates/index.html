@@ -104,9 +104,20 @@
 
         .perk-desc {
             display : none;
+            font-weight: 400;
+            font-size: 12px;
+            position : absolute;
+            background: #252a34;
+            border-left: 4px solid #e03131;
+            padding: 12px 14px;
+            border-radius: 6px;
+            align-items: center;
+            gap: 10px;
+            max-width: 180px;
+            transform: translateY(120px) ;
         }
 
-        #resultats li img:hover + .perk-desc {
+        #resultats li:hover + .perk-desc {
             display : flex;
         }
 
@@ -182,13 +193,13 @@
                 };
 
                 const desc = document.createElement("span");
-                desc.textContent = perks[nomPerk];
+                desc.innerHTML = perks[nomPerk];
                 desc.className = "perk-desc";
 
                 li.appendChild(titre);
                 li.appendChild(img);
                 liste.appendChild(li);
-                li.appendChild(desc);
+                liste.appendChild(desc);
             };
         });
 
