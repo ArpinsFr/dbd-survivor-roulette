@@ -15,6 +15,9 @@ def api_randomize():
     survivor_flags = data.get("survivors", {})
     return jsonify(randomize(survivor_flags))
 
+@app.route("/test")
+def surv_list():
+    return render_template("perks_list.html",perks_dict = get_perks_dict(), survivors=get_survivors(),survivor_names = survivor_names)
 
 if __name__ == "__main__":
     app.run(debug=False)

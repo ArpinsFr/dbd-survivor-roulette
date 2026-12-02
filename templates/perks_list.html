@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Perks list</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #141619;
+            color: #f1f3f5;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-image: url("{{ url_for('static', filename='images/background.webp') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+            .perk-desc {
+            display : block;
+            font-weight: 500;
+            font-size: 12px;
+            /*position : absolute;*/
+            background: #252a34;
+            border-left: 4px solid #e03131;
+            border-radius: 6px;
+            padding: 12px 14px;
+            /*align-items: center;*/
+            /*gap: 10px;*/
+            width: 868px;
+            /*transform: translateY(140px) ;*/
+        }
+
+        .descquote {
+            font-style: italic;
+            color: #E7CDA2;
+        }
+
+        .tierstats {
+            color: #AC3EE3
+        }
+        
+    </style>
+</head>
+<body>
+        {% for perk in perks_dict %}
+                {{perk}} : <br>
+                <span class="perk-desc">
+                {{ perks_dict[perk] | safe}}
+                </span><br><BR>
+        {% endfor %}
+</body>

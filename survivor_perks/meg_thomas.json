@@ -1,5 +1,5 @@
 {
-    "Sprint Burst" : "",
-    "Adrenaline" : "",
-    "Quick & Quiet" : ""
+    "Sprint Burst" : "Starting to run triggers Sprint Burst: <BR>- Grants a <B>+50% Haste</b> Status Effect for <B>2 seconds </b>.<br><BR>Sprint Burst cannot be used while Exhausted.<BR><BR>Sprint Burst causes the <B><I>Exhausted </b></i> Status Effect for <span class=tierstats>60/50/40 </span> <b>seconds</b>.<BR><BR><span class=descquote>'See you if you can catch up...' — Meg Thomas</span>",
+    "Adrenaline" : "<span class=descquote>You are fuelled by unexpecting energy when on the verge of escape.</span><br><BR>Once the <B>Exit Gates</b> are powered, <I>Adrenaline</i> activates and triggers the following effects:<BR><BR>- Heals you to the next Health State<BR>- Grants a <B>+ 50 %</B><I> Haste</I><B> Status Effect </b>for <b>4 seconds </b>.<BR><BR><I>Adrenaline </I>can be used while <b><I>Exhausted </I></b>and ignores an existing <b>Status Effect</b>.<BR><BR>Adrenaline causes the <b><I>Exhausted </I> Status Effect</b> for <span class=tierstats>60/50/40</span> seconds after use.",
+    "Quick & Quiet" : "<span class=descquote>'You do not make as much noise as others when quickly vaulting over obstacles or hiding in Lockers.'</span><br><BR>When performing a Rushed action to vault across Pallet or Windows, or to enter or exit Lockers, Quick & Quiet triggers its effect:<br>- Suppresses all noises related to those interactions and the accompanying Loud Noise Notification.<br><BR>Quick & Quiet has a cool-down of <span class=tierstats>25/20/15 </span> seconds.<br><BR><span class=descquote>'They will never catch me!' — Meg Thomas</span>"
 }
