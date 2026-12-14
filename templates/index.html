@@ -6,7 +6,7 @@
     <style>
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Courier New', Courier, monospace;
             background-color: #141619;
             color: #f1f3f5;
             max-width: 900px;
@@ -22,7 +22,19 @@
             margin-bottom: 20px;
         }
 
+        #selection-title {
+            /*gap: 8px 14px;*/
+            background: #1e2229;
+            padding: 16px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
         #survivors-list {
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            font-weight: normal;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
             gap: 8px 14px;
@@ -77,7 +89,7 @@
             border-left: 4px solid #e03131;
             padding: 12px 14px;
             border-radius: 6px;
-            font-weight: bold;
+            /*font-weight: bold;*/
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -105,25 +117,25 @@
 
 </head>
 <body>
-    <h1>DbD Survivor Roulette</h1>
-    <h2><b>WORK IN PROGRESS</b></h2>
-    <h5><i>Some functionnalities/icons/texts might be missing</i></h5>
+    <h1>Dead By Daylight - Survivor Perk Roulette</h1>
 
     <br>
     <button id="btn-randomize"><b>Randomize</b></button>
     <ul id="resultats"></ul>
 
-    <div id="survivors-list">
-        <button id="btn-enable"><b>Enable All</b></button>
-        <br>
-        <button id="btn-disable"><b>Disable All</b></button>
-        <br>
-        {% for surv in survivors %}
-            <label>
-                <input type="checkbox" class="surv-checkbox" data-surv="{{ surv }}" checked>
-                {{ survivor_names.get(surv, surv) }}
-            </label><br>
-        {% endfor %}
+    <div id="selection-title"> <h3>S U R V I V O R S &nbsp &nbsp &nbsp C H O I C E</h3>
+        <div id="survivors-list">
+            <button id="btn-enable"><b>Enable All</b></button>
+            <br>
+            <button id="btn-disable"><b>Disable All</b></button>
+            <br><br>
+            {% for surv in survivors %}
+                <label>
+                    <input type="checkbox" class="surv-checkbox" data-surv="{{ surv }}" checked>
+                    {{ survivor_names.get(surv, surv) }}
+                </label><br>
+            {% endfor %}
+        </div>
     </div>
 
     <div id="links">
@@ -160,6 +172,8 @@
 
                 const titre = document.createElement("span");
                 titre.textContent = nomPerk;
+                titre.style.fontWeight='bold'
+                titre.style.fontStyle='italic'
 
                 const img = document.createElement("img");
                 img.src = `/static/images/perks/${encodeURIComponent(nomPerk.replaceAll(":", ""))}.webp`;
