@@ -36,7 +36,7 @@
             font-family:Verdana, Geneva, Tahoma, sans-serif;
             font-weight: normal;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            grid-template-columns: repeat(2, minmax(190px, 1fr));
             gap: 8px 14px;
             background: #1e2229;
             padding: 16px;
@@ -126,14 +126,13 @@
     <div id="selection-title"> <h3>S U R V I V O R S &nbsp &nbsp &nbsp C H O I C E</h3>
         <div id="survivors-list">
             <button id="btn-enable"><b>Enable All</b></button>
-            <br>
             <button id="btn-disable"><b>Disable All</b></button>
-            <br><br>
+            <div></div><div></div>
             {% for surv in survivors %}
                 <label>
                     <input type="checkbox" class="surv-checkbox" data-surv="{{ surv }}" checked>
                     {{ survivor_names.get(surv, surv) }}
-                </label><br>
+                </label>
             {% endfor %}
         </div>
     </div>
