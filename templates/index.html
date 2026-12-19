@@ -3,208 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <title>DbD Survivor Roulette</title>
-    <style>
-
-        body {
-            font-family: 'Courier New', Courier, monospace;
-            background-color: #141619;
-            color: #f1f3f5;
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
-            background-image: url("{{ url_for('static', filename='images/background.webp') }}");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-
-        h1 {
-            margin-bottom: 20px;
-        }
-
-        #selection-title {
-            /*gap: 8px 14px;*/
-            background: #1e2229;
-            padding: 16px;
-            text-align: center;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        #survivors-list {
-            font-family:Verdana, Geneva, Tahoma, sans-serif;
-            font-weight: normal;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(190px, 1fr));
-            gap: 8px 14px;
-            background: #1e2229;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        #survivors-list label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        #btn-randomize {
-            background-color: #c92a2a;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 16px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        #btn-randomize:hover {
-            background-color: #a61e1e;
-        }
-
-        #btn-enable,#btn-disable {
-            background-color: #451411;
-            color: white;
-            border: none;
-            padding: 12px 60px;
-            font-size: 16px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        #resultats {
-            list-style: none;
-            padding: 0;
-            margin-top: 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-        }
-
-        #resultats li {
-            background: #252a34;
-            border-left: 4px solid #e03131;
-            padding: 12px 14px;
-            border-radius: 6px;
-            /*font-weight: bold;*/
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            text-align: center;
-        }
-
-        .perk-icon {
-            width: 72px;
-            height: 72px;
-            object-fit: contain;
-        }
-
-        #links {
-            display : flex;
-            gap : 12px;
-            align-items: center;
-        }
-
-        #links img {
-            width : 64px;
-            height : 64px;
-        }
-    </style>
-
+    <link rel="stylesheet" href = "{{ url_for('static', filename ='css/index.css') }}">
 </head>
+
+
+
 <body>
-    <h1>Dead By Daylight - Survivor Perk Roulette</h1>
+    <header>
 
-    <br>
-    <button id="btn-randomize"><b>Randomize</b></button>
-    <ul id="resultats"></ul>
+        <span>
+            <a class="btn-header" href="{{ url_for('index') }}">Survivor Roulette</a>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div id="links">
+                <a href = "https://github.com/ArpinsFr/dbd-survivor-roulette"><img src="/static/images/github-white.webp" alt="Github Repository"></a>
+            </div>
 
-    <div id="selection-title"> <h3>S U R V I V O R S &nbsp &nbsp &nbsp C H O I C E</h3>
-        <div id="survivors-list">
-            <button id="btn-enable"><b>Enable All</b></button>
-            <button id="btn-disable"><b>Disable All</b></button>
-            <div></div><div></div>
-            {% for surv in survivors %}
-                <label>
-                    <input type="checkbox" class="surv-checkbox" data-surv="{{ surv }}" checked>
-                    {{ survivor_names.get(surv, surv) }}
-                </label>
-            {% endfor %}
+        </span>
+
+    </header>
+
+    <main>
+        <h1>Dead By Daylight - Survivor Perk Roulette</h1>
+
+        <br>
+        <button id="btn-randomize"><b>Randomize</b></button>
+        <ul id="resultats"></ul>
+
+        <div id="selection-title"> <h3>S U R V I V O R S &nbsp &nbsp &nbsp C H O I C E</h3>
+            <div id="survivors-list">
+                <button id="btn-enable"><b>Enable All</b></button>
+                <button id="btn-disable"><b>Disable All</b></button>
+                <div></div><div></div>
+                {% for surv in survivors %}
+                    <label>
+                        <input type="checkbox" class="surv-checkbox" data-surv="{{ surv }}" checked>
+                        {{ survivor_names.get(surv, surv) }}
+                    </label>
+                {% endfor %}
+            </div>
         </div>
-    </div>
-
-    <div id="links">
-        <a href = "https://github.com/ArpinsFr/dbd-survivor-roulette"><img src="/static/images/github-white.webp" alt="Github Repository"></a>
-    </div>
 
 
+        <script>
+            const bouton = document.getElementById("btn-randomize");
+            const liste = document.getElementById("resultats");
 
-    <script>
-        const bouton = document.getElementById("btn-randomize");
-        const liste = document.getElementById("resultats");
+            bouton.addEventListener("click", async () => {
+                // Checks enabled survivors and send a dict with their state (i.e {"meg_thomas":True,"dwight_fairfield":False,...})
+                const survivorFlags = {};
+                document.querySelectorAll(".surv-checkbox").forEach((cb) => {
+                    survivorFlags[cb.dataset.surv] = cb.checked;
+                });
 
-        bouton.addEventListener("click", async () => {
-            // Checks enabled survivors and send a dict with their state (i.e {"meg_thomas":True,"dwight_fairfield":False,...})
-            const survivorFlags = {};
-            document.querySelectorAll(".surv-checkbox").forEach((cb) => {
-                survivorFlags[cb.dataset.surv] = cb.checked;
-            });
+                // Executes the program to randomize with enabled survivors
+                const reponse = await fetch("/api/randomize", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ survivors: survivorFlags })
+                });
+            
 
-            // Executes the program to randomize with enabled survivors
-            const reponse = await fetch("/api/randomize", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ survivors: survivorFlags })
-            });
-        
+                const perks = await reponse.json();
 
-            const perks = await reponse.json();
+                // Creates a zone to show the perk and its icon
+                liste.innerHTML = "";
+                for (const nomPerk of Object.keys(perks)) {
+                    const li = document.createElement("li");
 
-            // Creates a zone to show the perk and its icon
-            liste.innerHTML = "";
-            for (const nomPerk of Object.keys(perks)) {
-                const li = document.createElement("li");
+                    const titre = document.createElement("span");
+                    titre.textContent = nomPerk;
+                    titre.style.fontWeight='bold'
+                    titre.style.fontStyle='italic'
 
-                const titre = document.createElement("span");
-                titre.textContent = nomPerk;
-                titre.style.fontWeight='bold'
-                titre.style.fontStyle='italic'
-
-                const img = document.createElement("img");
-                img.src = `/static/images/perks/${encodeURIComponent(nomPerk.replaceAll(":", ""))}.webp`;
-                img.alt = nomPerk;
-                img.className = "perk-icon";
-                img.onerror = () => {
-                    img.style.display = "none";
+                    const img = document.createElement("img");
+                    img.src = `/static/images/perks/${encodeURIComponent(nomPerk.replaceAll(":", ""))}.webp`;
+                    img.alt = nomPerk;
+                    img.className = "perk-icon";
+                    img.onerror = () => {
+                        img.style.display = "none";
+                    };
+                    li.appendChild(titre);
+                    li.appendChild(img);
+                    liste.appendChild(li);
                 };
-                li.appendChild(titre);
-                li.appendChild(img);
-                liste.appendChild(li);
-            };
-        });
+            });
 
-        const disableAllButton = document.getElementById("btn-disable");
+            const disableAllButton = document.getElementById("btn-disable");
 
-        disableAllButton.addEventListener("click", () => {
-            const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
-            checkboxes.forEach((checkbox) => {
-                checkbox.checked = false;
+            disableAllButton.addEventListener("click", () => {
+                const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
+                checkboxes.forEach((checkbox) => {
+                    checkbox.checked = false;
+                })
             })
-        })
-    
-        const enableAllButton = document.getElementById("btn-enable");
+        
+            const enableAllButton = document.getElementById("btn-enable");
 
-        enableAllButton.addEventListener("click", () => {
-            const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
-            checkboxes.forEach((checkbox) => {
-                checkbox.checked = true;
+            enableAllButton.addEventListener("click", () => {
+                const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
+                checkboxes.forEach((checkbox) => {
+                    checkbox.checked = true;
+                })
             })
-        })
 
-    </script>
+        </script>
+    </main>
 </body>
 </html>
