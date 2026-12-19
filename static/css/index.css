@@ -54,26 +54,47 @@ body main{
     text-decoration: none;
 }
 
-
 h1 {
     margin-bottom: 20px;
+}
+
+#selection {
+    background: #1e2229;
 }
 
 #selection-title {
     /*gap: 8px 14px;*/
     background: #1e2229;
     padding: 16px;
+    padding-bottom: 0;
     text-align: center;
     border-radius: 8px;
-    margin-bottom: 20px;
     font-weight: bolder;
+}
+
+#selection-buttons {
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    text-align: center;
+    place-items: center;
+}
+
+#btn-enable,#btn-disable {
+    background-color: #451411;
+    color: white;
+    border: none;
+    width: 80%;
+    padding: 12px 60px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
 #survivors-list {
     font-family:Verdana, Geneva, Tahoma, sans-serif;
     font-weight: normal;
     display: grid;
-    grid-template-columns: repeat(2, minmax(190px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px 14px;
     background: #1e2229;
     padding: 16px;
@@ -100,16 +121,6 @@ h1 {
 
 #btn-randomize:hover {
     background-color: #a61e1e;
-}
-
-#btn-enable,#btn-disable {
-    background-color: #451411;
-    color: white;
-    border: none;
-    padding: 12px 60px;
-    font-size: 16px;
-    border-radius: 6px;
-    cursor: pointer;
 }
 
 #resultats {

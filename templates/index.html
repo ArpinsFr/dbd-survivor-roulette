@@ -7,7 +7,7 @@
 </head>
 
 <body>
-    
+
     <header>
 
         <span>
@@ -29,11 +29,17 @@
         <br>
         <button id="btn-randomize"><b>Randomize</b></button>
         <ul id="resultats"></ul>
+        <div id="selection">
+            <div id="selection-title">
+                <h3>S U R V I V O R S &nbsp &nbsp &nbsp C H O I C E</h3>
+            </div>
 
-        <div id="selection-title"> <h3>S U R V I V O R S &nbsp &nbsp &nbsp C H O I C E</h3>
-            <div id="survivors-list">
+            <a id="selection-buttons">
                 <button id="btn-enable"><b>Enable All</b></button>
                 <button id="btn-disable"><b>Disable All</b></button>
+            </a>
+
+            <div id="survivors-list">
                 <div></div><div></div>
                 {% for surv in survivors %}
                     <label>
