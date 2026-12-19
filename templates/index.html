@@ -6,9 +6,8 @@
     <link rel="stylesheet" href = "{{ url_for('static', filename ='css/index.css') }}">
 </head>
 
-
-
 <body>
+    
     <header>
 
         <span>
@@ -44,71 +43,70 @@
                 {% endfor %}
             </div>
         </div>
+    </main>
 
+    <script>
+        const bouton = document.getElementById("btn-randomize");
+        const liste = document.getElementById("resultats");
 
-        <script>
-            const bouton = document.getElementById("btn-randomize");
-            const liste = document.getElementById("resultats");
-
-            bouton.addEventListener("click", async () => {
-                // Checks enabled survivors and send a dict with their state (i.e {"meg_thomas":True,"dwight_fairfield":False,...})
-                const survivorFlags = {};
-                document.querySelectorAll(".surv-checkbox").forEach((cb) => {
-                    survivorFlags[cb.dataset.surv] = cb.checked;
-                });
-
-                // Executes the program to randomize with enabled survivors
-                const reponse = await fetch("/api/randomize", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ survivors: survivorFlags })
-                });
-            
-
-                const perks = await reponse.json();
-
-                // Creates a zone to show the perk and its icon
-                liste.innerHTML = "";
-                for (const nomPerk of Object.keys(perks)) {
-                    const li = document.createElement("li");
-
-                    const titre = document.createElement("span");
-                    titre.textContent = nomPerk;
-                    titre.style.fontWeight='bold'
-                    titre.style.fontStyle='italic'
-
-                    const img = document.createElement("img");
-                    img.src = `/static/images/perks/${encodeURIComponent(nomPerk.replaceAll(":", ""))}.webp`;
-                    img.alt = nomPerk;
-                    img.className = "perk-icon";
-                    img.onerror = () => {
-                        img.style.display = "none";
-                    };
-                    li.appendChild(titre);
-                    li.appendChild(img);
-                    liste.appendChild(li);
-                };
+        bouton.addEventListener("click", async () => {
+            // Checks enabled survivors and send a dict with their state (i.e {"meg_thomas":True,"dwight_fairfield":False,...})
+            const survivorFlags = {};
+            document.querySelectorAll(".surv-checkbox").forEach((cb) => {
+                survivorFlags[cb.dataset.surv] = cb.checked;
             });
 
-            const disableAllButton = document.getElementById("btn-disable");
-
-            disableAllButton.addEventListener("click", () => {
-                const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
-                checkboxes.forEach((checkbox) => {
-                    checkbox.checked = false;
-                })
-            })
+            // Executes the program to randomize with enabled survivors
+            const reponse = await fetch("/api/randomize", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ survivors: survivorFlags })
+            });
         
-            const enableAllButton = document.getElementById("btn-enable");
 
-            enableAllButton.addEventListener("click", () => {
-                const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
-                checkboxes.forEach((checkbox) => {
-                    checkbox.checked = true;
-                })
+            const perks = await reponse.json();
+
+            // Creates a zone to show the perk and its icon
+            liste.innerHTML = "";
+            for (const nomPerk of Object.keys(perks)) {
+                const li = document.createElement("li");
+
+                const titre = document.createElement("span");
+                titre.textContent = nomPerk;
+                titre.style.fontWeight='bold'
+                titre.style.fontStyle='italic'
+
+                const img = document.createElement("img");
+                img.src = `/static/images/perks/${encodeURIComponent(nomPerk.replaceAll(":", ""))}.webp`;
+                img.alt = nomPerk;
+                img.className = "perk-icon";
+                img.onerror = () => {
+                    img.style.display = "none";
+                };
+                li.appendChild(titre);
+                li.appendChild(img);
+                liste.appendChild(li);
+            };
+        });
+
+        const disableAllButton = document.getElementById("btn-disable");
+
+        disableAllButton.addEventListener("click", () => {
+            const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
+            checkboxes.forEach((checkbox) => {
+                checkbox.checked = false;
             })
+        })
+    
+        const enableAllButton = document.getElementById("btn-enable");
 
-        </script>
-    </main>
+        enableAllButton.addEventListener("click", () => {
+            const checkboxes = document.querySelectorAll('#survivors-list input[type="checkbox"]');
+            checkboxes.forEach((checkbox) => {
+                checkbox.checked = true;
+            })
+        })
+
+    </script>
 </body>
 </html>
