@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DbD Survivor Roulette - About</title>
+</head>
+
+<style>
+    body {
+        font-family: 'Courier New', Courier, monospace;
+        background-image: url("{{ url_for('static',filename='images/background.webp') }}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        margin: 0;
+    }
+
+    body header {
+        display:grid;
+        grid-template-columns: 1;
+        background-color: #000000;
+
+    }
+
+    body header span {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #000000;
+        width: 900px;
+        margin : 0px auto;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        color: #f1f3f5;
+        text-align: center;
+        place-items: center;
+        padding: 10px;
+    }
+
+    body main{
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #141619;
+        color: #f1f3f5;
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+        background-image: url("{{ url_for('static',filename='images/background.webp') }}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .btn-header {
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        background-color: #000000;
+        color: white;
+        width: 95%;
+        border: 3px solid rgb(50, 50, 50);
+        padding: 12px 0px;
+        font-size: 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    #links {
+        display : flex;
+        gap : 12px;
+        align-items: center;
+    }
+
+    #links img {
+        width : 25%;
+        height:auto;
+    }
+
+    #main-text {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #1e2229;
+        padding: 16px;
+        padding-bottom: 0;
+        text-align: left;
+        border-radius: 8px;
+        font-weight: normal;
+    }
+</style>
+
+<body>
+    <header>
+
+        <span>
+            <a class="btn-header" href="{{ url_for('index') }}">Survivor Roulette</a>
+            <div></div>
+            <div></div>
+            <a class="btn-header" href="{{ url_for('about') }}">About</a>
+            <div id="links">
+                <a href = "https://github.com/ArpinsFr/dbd-survivor-roulette"><img src="/static/images/github-white.webp" alt="Github Repository"></a>
+            </div>
+
+        </span>
+
+    </header>
+ 
+    <main>
+        <h1>DBD Survivor Perk Roulette - About</h1>
+
+        <div id="main-text">
+                <u><b>Personnal informations :</b></u><br>
+                This DBD Survivor Perk Roulette is a personnal project made by me, Arthur PINGARD, a French mathematics student primarly for fun.<br><br>
+                The purpose of this project is to propose a simple Survivor Roulette website where you can choose which survivors to enable perks from.<br><br>
+                For any question about the project or the program, you can contact me by :<br>
+                &nbsp - Discord : arpins<br>
+                &nbsp - Github : <a href="https://github.com/ArpinsFr">https://github.com/ArpinsFr</a><br><br>
+                <u><b>Program :</b><br></u>
+                The main randomizer program is coded in python and does not run locally on the webpage itself, it is ran remotely by my server.<br>
+                The project uses the Python library Flask to link the core python program and the web display, Javascript is used to send randomizer options to the main program and to recover results of the draw.<br><br>
+                <u><b>AI Usage :</b><br></u>
+                This project does not contain AI-generated code or text, although AI have been used as a teaching instrument for me to re-learn HTML and CSS, as well as the Python Flask library to connect the python backend code and webpage.<br><br>
+                <u><b>Final Thoughts :</b></u><br>
+                The source code for this project is publicaly avaiable on Github using the link at the top of the page. Don't hesitate to use it.<br>
+                Please contact me about any issues/missing features/inaccuracies you spot or want, as I'm not a full time dev and I primarly do this for fun, I might not be up to date with every update of the game / I might not spot every single bug or problem the site has.<br>
+                Don't hesitate to create Pull Requests is you find problems/want new features and know how to code. I will personnaly review them in order to keep my view on my site.<br>
+                This project will and will always be free of use, I don't intend to make fun unreachable.<br><br>
+                Have fun using my DBD Survivor Roulette :)
+        </div>
+    </main>
+</body>
