@@ -8,6 +8,9 @@ app = Flask(__name__)
 def index():
     return render_template("index.html", survivors=get_survivors(), survivor_names = survivor_names, perks_dict = get_perks_dict())
 
+@app.route("/about")
+def about():
+    return render_template("about.html")
 
 @app.route("/api/randomize", methods=["POST"])
 def api_randomize():

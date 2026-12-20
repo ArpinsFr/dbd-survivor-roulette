@@ -27,6 +27,17 @@ body header span {
     padding: 10px;
 }
 
+#links {
+    display : flex;
+    gap : 12px;
+    align-items: center;
+}
+
+#links img {
+    width : 25%;
+    height:auto;
+}
+
 body main{
     font-family: 'Courier New', Courier, monospace;
     background-color: #141619;
@@ -151,13 +162,3 @@ h1 {
     object-fit: contain;
 }
 
-#links {
-    display : flex;
-    gap : 12px;
-    align-items: center;
-}
-
-#links img {
-    width : 25%;
-    height:auto;
-}
