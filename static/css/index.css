@@ -161,6 +161,9 @@ h1 {
     width: 72px;
     height: 72px;
     object-fit: contain;
+    background-image: url("../images/perk_background.png");
+    background-position: center;
+    background-size: cover;
 }
 
 .surv-icon {
