@@ -8,27 +8,34 @@ DIR = os.path.dirname(__file__)
 # Excludes common perks and disabled survivors (due to licencing reason)
 EXCLUDED_SURVIVORS = ["common_perks.json", "laurie_strode.json"]
 
-with open(os.path.join(DIR,'survivor_perks/common_perks.json')) as common_perks_json :
+with open(os.path.join(DIR,'survivor_data/survivor_perks/common_perks.json')) as common_perks_json :
     common_perks = json.load(common_perks_json)
 
-with open(os.path.join(DIR,'survivor_names.json')) as survivor_names_json :
+with open(os.path.join(DIR,'survivor_data/survivor_names.json')) as survivor_names_json :
     survivor_names = json.load(survivor_names_json)
 
 # Get survivor ids, used for the web app
 def get_survivors():
-    surv_list = os.listdir(os.path.join(DIR, "survivor_perks"))
-    surv_list = [surv for surv in surv_list if surv not in EXCLUDED_SURVIVORS]
-    return sorted(surv[:-5] for surv in surv_list)
+    surv_list = os.listdir(os.path.join(DIR, "survivor_data/survivor_perks"))
+    with open(os.path.join(DIR,'survivor_data/survivor_order.json')) as survivor_order_json :
+        surv_list = json.load(survivor_order_json)['order']
+        
+    for excluded_surv in EXCLUDED_SURVIVORS :
+        print(excluded_surv)
+        print(excluded_surv[:-5])
+        surv_list.remove(excluded_surv[:-5])
+
+    return surv_list
 
 def get_perks_dict():
     perks_dict = common_perks.copy()
     survivors_dict = {}
 
-    surv_list = os.listdir(os.path.join(DIR,"survivor_perks"))
+    surv_list = os.listdir(os.path.join(DIR,"survivor_data/survivor_perks"))
     surv_list = [surv for surv in surv_list if surv not in EXCLUDED_SURVIVORS]
 
     for surv_path in surv_list :
-        survivors_dict[surv_path[:-5]] = Survivor(os.path.join(DIR,'survivor_perks/'+surv_path))
+        survivors_dict[surv_path[:-5]] = Survivor(os.path.join(DIR,'survivor_data/survivor_perks/'+surv_path))
 
     for surv in survivors_dict.values() :
         perks_dict = perks_dict | surv.perks
@@ -42,10 +49,10 @@ def randomize(survivor_flags={}) :
     
     # Unique perks initialization
     survivors_dict = {}
-    surv_list = os.listdir(os.path.join(DIR,"survivor_perks"))
+    surv_list = os.listdir(os.path.join(DIR,"survivor_data/survivor_perks"))
     surv_list = [surv for surv in surv_list if surv not in EXCLUDED_SURVIVORS]
     for surv_path in surv_list :
-        survivors_dict[surv_path[:-5]] = Survivor(os.path.join(DIR,'survivor_perks/'+surv_path))
+        survivors_dict[surv_path[:-5]] = Survivor(os.path.join(DIR,'survivor_data/survivor_perks/'+surv_path))
 
     # Unique perks choice
     for surv in survivor_flags.keys():
