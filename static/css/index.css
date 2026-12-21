@@ -88,6 +88,7 @@ h1 {
     grid-template-columns: repeat(2, 1fr);
     text-align: center;
     place-items: center;
+    padding-bottom: 20px;
 }
 
 #btn-enable,#btn-disable {
@@ -105,7 +106,7 @@ h1 {
     font-family:Verdana, Geneva, Tahoma, sans-serif;
     font-weight: normal;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 8px 14px;
     background: #1e2229;
     padding: 16px;
@@ -162,3 +163,33 @@ h1 {
     object-fit: contain;
 }
 
+.surv-icon {
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    width:100%;
+    min-width: 0;
+    min-height: 200px;
+    
+}
+
+.surv-icon img{
+    width: 100%;
+    height: auto;
+    transition: all 0.5s;
+    min-height: 200px;
+    background-image: url("../images/survivors-icons/portrait-background.png");
+    background-position: center;
+    background-size: contain;
+}
+
+.surv-icon input[type="checkbox"] {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.surv-icon input[type="checkbox"]:not(:checked) ~ img {
+    filter: grayscale(100%) brightness(60%);
+}

@@ -40,10 +40,10 @@
             </a>
 
             <div id="survivors-list">
-                <div></div><div></div>
                 {% for surv in survivors %}
-                    <label>
+                    <label class="surv-icon">
                         <input type="checkbox" class="surv-checkbox" data-surv="{{ surv }}" checked>
+                        <img src="{{ url_for('static',filename='images/survivors-icons/' ~ survivor_names.get(surv,surv) ~ '.webp')}}" alt="{{survivor_names.get(surv,surv)}}">
                         {{ survivor_names.get(surv, surv) }}
                     </label>
                 {% endfor %}
