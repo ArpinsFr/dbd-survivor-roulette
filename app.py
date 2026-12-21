@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def index():
-    return render_template("index.html", survivors=get_survivors(), survivor_names = survivor_names, perks_dict = get_perks_dict())
+    return render_template("index.html", survivors=get_survivors(), survivor_names = survivor_names)
 
 @app.route("/about")
 def about():
