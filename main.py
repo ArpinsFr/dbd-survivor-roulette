@@ -1,4 +1,4 @@
-from Survivors import Survivor
+from survivor_data.Survivors import Survivor
 from random import randrange
 import json
 import os
@@ -14,8 +14,11 @@ with open(os.path.join(DIR,'survivor_data/survivor_perks/common_perks.json')) as
 with open(os.path.join(DIR,'survivor_data/survivor_names.json')) as survivor_names_json :
     survivor_names = json.load(survivor_names_json)
 
-# Get survivor ids, used for the web app
 def get_survivors():
+    '''
+    Returns list of all survivors id (not globaly disabled)
+    () -> str list
+    '''
     surv_list = os.listdir(os.path.join(DIR, "survivor_data/survivor_perks"))
     with open(os.path.join(DIR,'survivor_data/survivor_order.json')) as survivor_order_json :
         surv_list = json.load(survivor_order_json)['order']
@@ -28,6 +31,10 @@ def get_survivors():
     return surv_list
 
 def get_perks_dict():
+    '''
+    Return (perk_name : perk description) dictionnary
+    () -> dict{str:str}
+    '''
     perks_dict = common_perks.copy()
     survivors_dict = {}
 
@@ -42,8 +49,9 @@ def get_perks_dict():
 
     return perks_dict
 
-# Main function, generates a perk loadout based on enabled survivors (set in survivor_flags)
 def randomize(survivor_flags={}) :
+    '''Main function, generates a perk loadout based on enabled survivors (set in survivor_flags)'''
+
     # Common perks initialization
     perks_dict = common_perks.copy()
     
@@ -61,9 +69,8 @@ def randomize(survivor_flags={}) :
         if survivor.active :
             perks_dict = perks_dict | survivor.perks
 
-
-    print(len(perks_dict))
     def draw():
+        '''Main drawing function, uses values initialized in randomize()'''
         perks_list = list(perks_dict.keys())
         loadout = {}
 
