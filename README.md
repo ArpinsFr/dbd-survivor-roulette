@@ -24,4 +24,6 @@ Please contact me about any issues/missing features/inaccuracies you spot or wan
 Don't hesitate to create Pull Requests is you find problems/want new features and know how to code. I will personnaly review them in order to keep my view on my site.
 This project will and will always be free of use, I don't intend to make fun unreachable.
 
+This project is not affiliated by any means to **Behaviour Interactive** or **Dead By Daylight**.
+
 ### Have fun using my DBD Survivor Roulette :)
